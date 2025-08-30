@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bernoulli’s Theorem — Visual Infographics</title>
+<style>
+  :root{
+    --ink:#0f172a;      /* slate-900 */
+    --soft:#334155;     /* slate-700 */
+    --muted:#64748b;    /* slate-500 */
+    --line:#e2e8f0;     /* slate-200 */
+    --bg:#f8fafc;       /* slate-50 */
+    --white:#fff;
+    --brand:#2563eb;    /* blue-600 */
+    --ok:#16a34a;       /* green-600 */
+    --warn:#f59e0b;     /* amber-500 */
+    --danger:#ef4444;   /* red-500 */
+    --violet:#7c3aed;   /* violet-600 */
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Inter,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.45;
+  }
+  header{
+    position:sticky; top:0; z-index:100; background:linear-gradient(180deg,#ffffffdd,#ffffffcc 60%,#ffffff00);
+    backdrop-filter:saturate(160%) blur(8px); border-bottom:1px solid var(--line);
+  }
+  .wrap{max-width:1100px; margin:0 auto; padding:20px;}
+  .title{display:flex; gap:14px; align-items:center}
+  .title svg{width:36px;height:36px}
+  .title h1{margin:0; font-size:24px; letter-spacing:0.2px}
+  nav{display:flex; gap:10px; flex-wrap:wrap; padding:8px 0 2px}
+  nav a{font-size:13px; color:var(--brand); text-decoration:none; padding:6px 10px; border:1px solid var(--line); border-radius:999px; background:#fff}
+  main{padding-bottom:80px}
+  section{margin:28px 0; background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden}
+  section header{position:relative; background:linear-gradient(180deg,#f1f5f9,#fff); border:0}
+  section header h2{margin:0; font-size:18px; padding:16px 20px}
+  .content{padding:18px 20px}
+  .grid{display:grid; gap:16px}
+  @media (min-width:900px){ .grid.cols-2{grid-template-columns:1fr 1fr} .grid.cols-3{grid-template-columns:repeat(3,1fr)} }
+  .card{border:1px solid var(--line); border-radius:14px; padding:14px; background:#fff}
+  .tag{display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; background:#eef2ff; color:#3730a3; border:1px solid #e0e7ff}
+  .note{font-size:13px; color:var(--muted)}
+  .kpi{display:flex; gap:14px; align-items:center}
+  .kpi b{font-size:20px}
+  .code{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background:#0b1021; color:#e6edf3; padding:12px 14px; border-radius:10px; overflow:auto; font-size:13px}
+  .eq{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background:#f1f5f9; padding:8px 10px; border-radius:8px; display:inline-block}
+  .pill{padding:3px 10px; border-radius:999px; border:1px solid var(--line); background:#f8fafc; font-size:12px}
+  .legend{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .legend i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px}
+  .row{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+  .btn{border:1px solid var(--line); background:#fff; padding:8px 12px; border-radius:10px; cursor:pointer; font-size:14px}
+  .btn.primary{background:var(--brand); color:#fff; border-color:transparent}
+  .muted{color:var(--muted)}
+  .hl{color:var(--brand); font-weight:700}
+  .diagram{width:100%; min-height:180px; background:conic-gradient(from 180deg at 0 0, #fff, #fff); border:1px solid var(--line); border-radius:12px; display:grid; place-items:center; overflow:hidden}
+  .small{font-size:12px}
+  .flex{display:flex; gap:20px; align-items:center; flex-wrap:wrap}
+  .bar{height:10px; background:linear-gradient(90deg,var(--brand),#22c55e,#eab308); border-radius:6px}
+  .bars{display:grid; gap:8px}
+  details{border:1px dashed var(--line); border-radius:12px; padding:10px 12px; background:#fafcff}
+  details summary{cursor:pointer; font-weight:600}
+  .mark{background:linear-gradient(180deg,#fff 50%, #fff3 50%), linear-gradient(90deg,#e5edff,#f5f7ff); padding:2px 6px; border-radius:6px}
+  .callout{padding:12px 14px; border-left:4px solid var(--brand); background:#f1f5ff; border-radius:8px}
+  .ok{border-left-color:var(--ok); background:#effef4}
+  .warn{border-left-color:var(--warn); background:#fff8e6}
+  .danger{border-left-color:var(--danger); background:#ffefef}
+
+  /* Mini playground styles */
+  .play{display:grid; gap:16px}
+  .play .cols{display:grid; gap:14px}
+  @media(min-width:900px){ .play .cols{grid-template-columns:1.2fr 1fr} }
+  .field{display:grid; gap:6px}
+  .field input{padding:8px 10px; border:1px solid var(--line); border-radius:8px; font-size:14px}
+  .meter{height:10px; background:#eef2ff; border-radius:999px; position:relative}
+  .meter span{position:absolute; top:0; left:0; bottom:0; background:linear-gradient(90deg,#2563eb,#22c55e,#eab308); border-radius:999px}
+
+  footer{color:var(--muted); text-align:center; padding:30px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/></svg>
+      <h1>Bernoulli’s Theorem — Visual Infographics</h1>
+    </div>
+    <nav>
+      <a href="#intro">Intro</a>
+      <a href="#derivation">Derivation</a>
+      <a href="#terms">Terms</a>
+      <a href="#extended">Extended Eqn</a>
+      <a href="#apps">Applications</a>
+      <a href="#examples">Worked Examples</a>
+      <a href="#egl-hgl">EGL & HGL</a>
+      <a href="#extras">Extras</a>
+      <a href="#playground">Playground</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 1. INTRO -->
+  <section id="intro">
+    <header><h2>1. Introduction — Energy Budget for Flow</h2></header>
+    <div class="content grid cols-2">
+      <div class="card">
+        <p>Bernoulli’s theorem is the <span class="mark">work–energy principle</span> for an ideal fluid moving along a streamline. It says the total mechanical energy per unit weight is conserved and split across three “jars”:</p>
+        <ul>
+          <li><b>Pressure head</b> <span class="eq">p/(ρg)</span></li>
+          <li><b>Velocity head</b> <span class="eq">V²/(2g)</span></li>
+          <li><b>Elevation head</b> <span class="eq">z</span></li>
+        </ul>
+        <div class="callout ok"><b>Ideal assumptions:</b> steady • incompressible • inviscid • along a streamline • no pump/turbine/heat between the two points.</div>
+      </div>
+      <div class="card diagram" aria-label="Energy jars diagram">
+        <svg viewBox="0 0 600 220" width="100%" height="100%" role="img">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#93c5fd"/></linearGradient>
+            <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#a7f3d0"/></linearGradient>
+            <linearGradient id="g3" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#eab308"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+          </defs>
+          <g transform="translate(20,10)">
+            <rect x="0" y="0" width="180" height="200" rx="14" fill="#fff" stroke="#e2e8f0"/>
+            <text x="90" y="24" text-anchor="middle" font-size="14">Pressure head p/(ρg)</text>
+            <rect x="30" y="160" width="120" height="28" fill="url(#g1)" rx="6"/>
+          </g>
+          <g transform="translate(210,10)">
+            <rect x="0" y="0" width="180" height="200" rx="14" fill="#fff" stroke="#e2e8f0"/>
+            <text x="90" y="24" text-anchor="middle" font-size="14">Velocity head V²/(2g)</text>
+            <rect x="30" y="120" width="120" height="68" fill="url(#g2)" rx="6"/>
+          </g>
+          <g transform="translate(400,10)">
+            <rect x="0" y="0" width="180" height="200" rx="14" fill="#fff" stroke="#e2e8f0"/>
+            <text x="90" y="24" text-anchor="middle" font-size="14">Elevation head z</text>
+            <rect x="30" y="140" width="120" height="48" fill="url(#g3)" rx="6"/>
+          </g>
+          <text x="300" y="210" text-anchor="middle" fill="#64748b">Sum of heights (heads) ≈ constant along a smooth path</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DERIVATION -->
+  <section id="derivation">
+    <header><h2>2. Derivation — from Euler to Bernoulli</h2></header>
+    <div class="content grid cols-2">
+      <div class="card">
+        <ol>
+          <li>Take a tiny cylindrical element moving along a streamline (length <span class="eq">ds</span>, area <span class="eq">dA</span>).</li>
+          <li>Balance forces in the streamline direction: pressure difference + gravity component = mass × acceleration.</li>
+          <li>Using <span class="eq">a_s = V (dV/ds)</span> and hydrostatics for the weight component, you get the differential energy balance:</li>
+        </ol>
+        <p class="eq">dP + ρ g dz + ρ V dV = 0</p>
+        <p>Integrate along the streamline (steady, incompressible, inviscid):</p>
+        <p class="eq">P/ρ + g z + V²/2 = Constant &nbsp;&nbsp;⇒&nbsp;&nbsp; p/(ρg) + V²/(2g) + z = Constant</p>
+        <div class="note">This is the energy per unit mass (left) or per unit weight (right, “head” form).</div>
+      </div>
+      <div class="card diagram" aria-label="Streamline cylinder forces diagram">
+        <svg viewBox="0 0 600 220" width="100%" height="100%">
+          <!-- Streamline tube -->
+          <path d="M40 60 C 180 20, 260 20, 560 60 L 560 140 C 260 180, 180 180, 40 140 Z" fill="#f8fafc" stroke="#e2e8f0"/>
+          <!-- Element -->
+          <rect x="260" y="70" width="80" height="80" rx="8" fill="#fff" stroke="#cbd5e1"/>
+          <text x="300" y="64" text-anchor="middle" font-size="12">tiny element</text>
+          <!-- Pressure arrows -->
+          <line x1="250" y1="110" x2="230" y2="110" stroke="#ef4444" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="350" y1="110" x2="370" y2="110" stroke="#ef4444" stroke-width="2" marker-end="url(#arr)"/>
+          <text x="240" y="98" font-size="12" fill="#ef4444">p</text>
+          <text x="360" y="98" font-size="12" fill="#ef4444">p+dp</text>
+          <!-- Gravity component -->
+          <line x1="300" y1="150" x2="300" y2="190" stroke="#22c55e" stroke-width="2" marker-end="url(#arr)"/>
+          <text x="306" y="176" font-size="12" fill="#22c55e">ρ g dV</text>
+          <!-- Velocity label -->
+          <line x1="260" y1="65" x2="320" y2="65" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+          <text x="292" y="56" font-size="12" fill="#2563eb">V</text>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+            </marker>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TERMS -->
+  <section id="terms">
+    <header><h2>3. Term-by-term Analysis</h2></header>
+    <div class="content grid cols-3">
+      <div class="card">
+        <h3>Pressure form (units: Pa)</h3>
+        <p class="eq">p + ½ρV² + ρ g z = Constant</p>
+        <ul>
+          <li><b>p</b> static pressure</li>
+          <li><b>½ρV²</b> dynamic (kinetic) pressure</li>
+          <li><b>ρ g z</b> hydrostatic (potential) term</li>
+        </ul>
+        <div class="note">p + ½ρV² = <b>stagnation pressure</b> at the same elevation.</div>
+      </div>
+      <div class="card">
+        <h3>Head form (units: m)</h3>
+        <p class="eq">p/(ρg) + V²/(2g) + z = Constant</p>
+        <ul>
+          <li><b>Pressure head</b> p/(ρg)</li>
+          <li><b>Velocity head</b> V²/(2g)</li>
+          <li><b>Elevation head</b> z</li>
+        </ul>
+        <div class="note">Pressure + elevation head is the <b>piezometric head</b>.</div>
+      </div>
+      <div class="card">
+        <h3>When to modify</h3>
+        <p class="eq small">Add: h<sub>pump</sub>; Subtract: h<sub>turb</sub>, h<sub>L</sub>; Use α ≈ 1 (turbulent) or 2 (laminar).</p>
+        <details><summary>Darcy–Weisbach</summary>
+          <div class="note">h<sub>f</sub> = f (L/D) · V²/(2g) &nbsp; &nbsp; and &nbsp; h<sub>m</sub> = K · V²/(2g)</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EXTENDED EQUATION -->
+  <section id="extended">
+    <header><h2>4. Extended Bernoulli — real systems</h2></header>
+    <div class="content grid cols-2">
+      <div class="card diagram" aria-label="Pipeline with pump and turbine">
+        <svg viewBox="0 0 600 220" width="100%" height="100%">
+          <defs>
+            <marker id="arrb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb" />
+            </marker>
+          </defs>
+          <rect x="40" y="100" width="520" height="24" rx="12" fill="#e2e8f0"/>
+          <!-- pump bump -->
+          <path d="M180 112 q 10 -40 20 0 q 10 40 20 0" fill="#7dd3fc" stroke="#0891b2"/>
+          <text x="200" y="88" text-anchor="middle" fill="#0891b2" font-size="12">pump → +H<sub>p</sub></text>
+          <!-- turbine dip -->
+          <path d="M380 112 q 10 40 20 0 q 10 -40 20 0" fill="#fecaca" stroke="#dc2626"/>
+          <text x="400" y="88" text-anchor="middle" fill="#dc2626" font-size="12">turbine → H<sub>t</sub></text>
+          <!-- flow arrow -->
+          <line x1="60" y1="120" x2="560" y2="120" stroke="#2563eb" stroke-width="2" marker-end="url(#arrb)"/>
+          <text x="300" y="140" text-anchor="middle" fill="#2563eb">flow</text>
+        </svg>
+      </div>
+      <div class="card">
+        <p class="eq">p₁/(ρg)+α₁V₁²/(2g)+z₁ + H<sub>p</sub> = p₂/(ρg)+α₂V₂²/(2g)+z₂ + H<sub>t</sub> + h<sub>L</sub></p>
+        <ul>
+          <li><b>H<sub>p</sub></b>: head added by pump</li>
+          <li><b>H<sub>t</sub></b>: head removed by turbine</li>
+          <li><b>h<sub>L</sub></b>: total head loss (Darcy + fittings)</li>
+        </ul>
+        <div class="note">In long pipes the EGL/HGL slope down due to h<sub>L</sub>. Pumps cause jumps up; turbines cause drops.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. APPLICATIONS -->
+  <section id="apps">
+    <header><h2>5. Applications</h2></header>
+    <div class="content grid cols-3">
+      <div class="card">
+        <h3>Venturi meter 💧</h3>
+        <div class="diagram" aria-label="Venturi schematic">
+          <svg viewBox="0 0 320 120" width="100%" height="100%">
+            <path d="M10 60 C 40 30, 80 30, 110 60 S 170 90, 210 60 S 260 30, 310 60" stroke="#334155" fill="none" stroke-width="18"/>
+            <circle cx="110" cy="60" r="4" fill="#2563eb"/>
+            <circle cx="210" cy="60" r="4" fill="#2563eb"/>
+            <text x="110" y="20" text-anchor="middle" font-size="12">section 1</text>
+            <text x="210" y="20" text-anchor="middle" font-size="12">throat 2</text>
+          </svg>
+        </div>
+        <ol class="small">
+          <li>Use continuity A₁V₁=A₂V₂ (A₂<A₁ ⇒ V₂>V₁)</li>
+          <li>Bernoulli (z₁≈z₂): p₁−p₂ = ½ρ(V₂²−V₁²)</li>
+          <li>Measure p₁−p₂ via manometer → compute Q</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Pitot tube ✈️</h3>
+        <div class="diagram" aria-label="Pitot schematic">
+          <svg viewBox="0 0 320 120" width="100%" height="100%">
+            <rect x="30" y="50" width="220" height="20" fill="#e2e8f0" rx="10"/>
+            <line x1="90" y1="40" x2="90" y2="20" stroke="#2563eb" stroke-width="3"/>
+            <text x="90" y="15" font-size="12" text-anchor="middle">p₀</text>
+            <circle cx="170" cy="60" r="6" fill="#2563eb"/>
+            <text x="170" y="85" font-size="12" text-anchor="middle">p<sub>s</sub></text>
+          </svg>
+        </div>
+        <p class="small eq">V = √[ 2(p₀−p<sub>s</sub>) / ρ ]</p>
+        <div class="note small">Stagnation vs static pressure.</div>
+      </div>
+      <div class="card">
+        <h3>Torricelli’s law 🧪</h3>
+        <div class="diagram" aria-label="Tank orifice">
+          <svg viewBox="0 0 320 120" width="100%" height="100%">
+            <rect x="40" y="10" width="120" height="100" fill="#dbeafe" stroke="#93c5fd"/>
+            <rect x="40" y="60" width="120" height="50" fill="#93c5fd" stroke="#60a5fa"/>
+            <circle cx="160" cy="90" r="5" fill="#2563eb"/>
+            <line x1="165" y1="90" x2="300" y2="90" stroke="#2563eb" stroke-width="3"/>
+            <text x="20" y="60" font-size="12">h</text>
+            <line x1="28" y1="60" x2="38" y2="60" stroke="#111"/>
+          </svg>
+        </div>
+        <p class="small eq">V = √(2 g h)</p>
+        <div class="note small">Free surface & outlet both ≈ atmospheric.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Worked Examples -->
+  <section id="examples">
+    <header><h2>6. Worked Examples</h2></header>
+    <div class="content grid cols-2">
+      <div class="card">
+        <h3>Venturi (ideal)</h3>
+        <p class="small">Water, D₁=0.15 m, D₂=0.075 m, Δh (Hg) = 0.20 m → Q ≈ <b>0.032 m³/s</b> (32 L/s).</p>
+        <details><summary>Steps</summary>
+          <ol class="small">
+            <li>Δp=(ρ<sub>Hg</sub>−ρ) g Δh ≈ 24,721 Pa</li>
+            <li>Δp=½ρ(V₂²−V₁²)</li>
+            <li>Continuity → V₂=4V₁ → solve V₁≈1.815 m/s</li>
+            <li>Q=A₁V₁≈0.01767×1.815≈0.032 m³/s</li>
+          </ol>
+        </details>
+      </div>
+      <div class="card">
+        <h3>Pump head</h3>
+        <p class="small">Reservoir A at 100 m to B at 150 m, losses 10 m → H<sub>p</sub>=<b>60 m</b>.</p>
+        <details><summary>Steps</summary>
+          <p class="small">Open reservoirs: p cancels; V≈0 at surfaces. So H<sub>p</sub>=Δz+h<sub>L</sub>=50+10=60 m.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. EGL / HGL -->
+  <section id="egl-hgl">
+    <header><h2>7. EGL & HGL (graph intuition)</h2></header>
+    <div class="content grid cols-2">
+      <div class="card diagram" aria-label="EGL/HGL schematic">
+        <svg viewBox="0 0 600 220" width="100%" height="100%">
+          <rect x="40" y="160" width="520" height="10" fill="#94a3b8"/>
+          <text x="300" y="186" text-anchor="middle" class="small">pipe run →</text>
+          <!-- HGL -->
+          <polyline points="60,80 180,90 260,100 330,110 380,85 420,95 520,110" fill="none" stroke="#22c55e" stroke-width="3"/>
+          <!-- EGL (velocity head above HGL) -->
+          <polyline points="60,65 180,75 260,85 330,95 380,70 420,80 520,95" fill="none" stroke="#2563eb" stroke-width="3"/>
+          <text x="70" y="60" font-size="12" fill="#2563eb">EGL</text>
+          <text x="70" y="95" font-size="12" fill="#22c55e">HGL</text>
+          <!-- pump jump -->
+          <line x1="380" y1="85" x2="380" y2="70" stroke="#f59e0b" stroke-width="3"/>
+          <line x1="420" y1="95" x2="420" y2="80" stroke="#f59e0b" stroke-width="3"/>
+          <text x="400" y="60" font-size="12" fill="#f59e0b" text-anchor="middle">pump jump</text>
+        </svg>
+      </div>
+      <div class="card">
+        <ul>
+          <li>EGL = total head; HGL = piezometric head.</li>
+          <li>Parallel slope down (losses). Pump → upward jump; turbine → drop.</li>
+          <li>At a reservoir, HGL meets free surface; EGL sits one velocity head above pipe centerline.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Extras -->
+  <section id="extras">
+    <header><h2>8. Expert Extras</h2></header>
+    <div class="content grid cols-3">
+      <div class="card">
+        <h3>Discharge coefficient (C<sub>d</sub>)</h3>
+        <p class="small">Account for real jets & friction: Q<sub>actual</sub> = C<sub>d</sub>·Q<sub>ideal</sub> (≈ 0.6–0.98).</p>
+        <div class="diagram" aria-label="Vena contracta">
+          <svg viewBox="0 0 320 110" width="100%" height="100%">
+            <rect x="20" y="40" width="100" height="30" fill="#cbd5e1"/>
+            <rect x="180" y="40" width="120" height="30" fill="#cbd5e1"/>
+            <path d="M120 55 C 150 20, 170 90, 180 55" fill="#60a5fa"/>
+            <text x="150" y="20" font-size="12" text-anchor="middle">vena contracta</text>
+          </svg>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Compressible (isentropic gas)</h3>
+        <p class="small">h + V²/2 = h₀, with h=c<sub>p</sub>T. Also: <span class="eq small">p₀/p = (1 + (γ−1)M²/2)^{γ/(γ−1)}</span></p>
+        <div class="note small">Use for high-speed air (Mach ≳ 0.3).</div>
+      </div>
+      <div class="card">
+        <h3>Unsteady & rotational</h3>
+        <p class="small">Unsteady flows add ∂Φ/∂t-type term in differential Bernoulli. Strongly rotational flows → Bernoulli holds only on individual streamlines.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Playground -->
+  <section id="playground">
+    <header><h2>9. Bernoulli Playground — interact & learn</h2></header>
+    <div class="content play">
+      <div class="cols">
+        <div class="card">
+          <h3>Inputs (point 1 → point 2)</h3>
+          <div class="grid cols-2">
+            <div class="field"><label>Density ρ (kg/m³)</label><input id="rho" type="number" value="1000"></div>
+            <div class="field"><label>Gravity g (m/s²)</label><input id="g" type="number" value="9.81"></div>
+            <div class="field"><label>p₁ (Pa)</label><input id="p1" type="number" value="200000"></div>
+            <div class="field"><label>p₂ (Pa)</label><input id="p2" type="number" value="150000"></div>
+            <div class="field"><label>V₁ (m/s)</label><input id="V1" type="number" value="2"></div>
+            <div class="field"><label>V₂ (m/s)</label><input id="V2" type="number" value="6"></div>
+            <div class="field"><label>z₁ (m)</label><input id="z1" type="number" value="0"></div>
+            <div class="field"><label>z₂ (m)</label><input id="z2" type="number" value="0"></div>
+            <div class="field"><label>H<sub>pump</sub> (m)</label><input id="Hp" type="number" value="0"></div>
+            <div class="field"><label>H<sub>turb</sub> (m)</label><input id="Ht" type="number" value="0"></div>
+            <div class="field"><label>Loss h<sub>L</sub> (m)</label><input id="hL" type="number" value="0"></div>
+            <div class="field"><label>α₁, α₂</label><input id="alpha" type="text" value="1,1"></div>
+          </div>
+          <div class="row"><button class="btn primary" onclick="calc()">Compute heads</button><span class="muted small">Compare totals: should balance within added/removed/loss terms.</span></div>
+        </div>
+        <div class="card">
+          <h3>Results (head in metres)</h3>
+          <div class="bars">
+            <div><b>Point 1</b></div>
+            <div class="row small"><span class="pill">pressure</span><span id="h_p1">—</span></div>
+            <div class="row small"><span class="pill">velocity</span><span id="h_v1">—</span></div>
+            <div class="row small"><span class="pill">elevation</span><span id="h_z1">—</span></div>
+            <div class="meter" aria-hidden="true"><span id="meter1" style="width:0%"></span></div>
+            <div><b>Point 2</b></div>
+            <div class="row small"><span class="pill">pressure</span><span id="h_p2">—</span></div>
+            <div class="row small"><span class="pill">velocity</span><span id="h_v2">—</span></div>
+            <div class="row small"><span class="pill">elevation</span><span id="h_z2">—</span></div>
+            <div class="meter" aria-hidden="true"><span id="meter2" style="width:0%"></span></div>
+          </div>
+          <hr style="border:none;border-top:1px dashed var(--line)">
+          <div class="row">
+            <div class="kpi"><span class="tag">Total@1</span> <b id="H1">—</b> <span class="small">m</span></div>
+            <div class="kpi"><span class="tag">Total@2</span> <b id="H2">—</b> <span class="small">m</span></div>
+          </div>
+          <div class="row"><div class="kpi"><span class="tag">Balance</span> <b id="bal">—</b> <span class="small">m (≈ H<sub>t</sub> + h<sub>L</sub> − H<sub>p</sub>)</span></div></div>
+        </div>
+      </div>
+      <div class="note small">Tip: Set z₂ higher to see how pressure or velocity must drop without a pump. Increase losses to see EGL/HGL slope grow.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© Visual study notes • Bernoulli’s Theorem • Made for quick revision & exam numericals.</p>
+  </footer>
+</main>
+
+<script>
+function val(id){return parseFloat(document.getElementById(id).value)}
+function calc(){
+  const rho=val('rho'), g=val('g');
+  const p1=val('p1'), p2=val('p2');
+  const V1=val('V1'), V2=val('V2');
+  const z1=val('z1'), z2=val('z2');
+  const Hp=val('Hp'), Ht=val('Ht'), hL=val('hL');
+  let [a1,a2]=document.getElementById('alpha').value.split(',').map(x=>parseFloat(x.trim())||1);
+
+  const hp1=p1/(rho*g), hv1=a1*V1*V1/(2*g), hz1=z1;
+  const hp2=p2/(rho*g), hv2=a2*V2*V2/(2*g), hz2=z2;
+  const H1=hp1+hv1+hz1+Hp;
+  const H2=hp2+hv2+hz2+Ht+hL;
+  const bal=(H1-H2);
+
+  function set(id,val){document.getElementById(id).textContent=val.toFixed(3)}
+  set('h_p1',hp1); set('h_v1',hv1); set('h_z1',hz1);
+  set('h_p2',hp2); set('h_v2',hv2); set('h_z2',hz2);
+  set('H1',H1); set('H2',H2); set('bal',bal);
+
+  // meter widths relative to max of totals
+  const maxH=Math.max(H1,H2,1);
+  document.getElementById('meter1').style.width=(H1/maxH*100)+'%';
+  document.getElementById('meter2').style.width=(H2/maxH*100)+'%';
+}
+
+// initialize with defaults
+calc();
+</script>
+</body>
+</html>
